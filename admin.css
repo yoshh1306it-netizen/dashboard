@@ -1,0 +1,35 @@
+.admin-area.hidden {
+  display: none;
+}
+
+.class-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.class-tab {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+}
+
+.class-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.timetable-admin {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.timetable-admin-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

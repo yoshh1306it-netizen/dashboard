@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>管理者画面 | School Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 共通CSS -->
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+
+  <!-- 管理者専用CSS -->
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <h1 class="app-title">🔒 管理者画面</h1>
+    <button class="btn ghost" onclick="location.href='index.html'">
+      ← ダッシュボード
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- ログイン -->
+    <section class="card" id="admin-login-area">
+      <div class="card-title">
+        <span class="icon">🔑</span>
+        <h2>管理者認証</h2>
+      </div>
+
+      <div class="form-inline">
+        <input
+          type="password"
+          id="admin-pin"
+          placeholder="暗証番号"
+        >
+        <button class="btn primary" id="admin-login">
+          ログイン
+        </button>
+      </div>
+
+      <p class="hint">暗証番号：1234</p>
+    </section>
+
+    <!-- 管理者操作エリア -->
+    <section class="admin-area hidden" id="admin-area">
+
+      <!-- 授業開始時刻 -->
+      <section class="card">
+        <div class="card-title">
+          <span class="icon">⏰</span>
+          <h2>授業開始時刻（7限）</h2>
+        </div>
+
+        <div class="time-grid">
+          <input type="time" id="start-0">
+          <input type="time" id="start-1">
+          <input type="time" id="start-2">
+          <input type="time" id="start-3">
+          <input type="time" id="start-4">
+          <input type="time" id="start-5">
+          <input type="time" id="start-6">
+        </div>
+
+        <button class="btn primary" id="save-start-times">
+          保存
+        </button>
+      </section>
+
+      <!-- 時間割 -->
+      <section class="card">
+        <div class="card-title">
+          <span class="icon">📘</span>
+          <h2>時間割設定</h2>
+        </div>
+
+        <!-- クラスタブ -->
+        <div class="class-tabs">
+          <button class="class-tab" data-class="21HR">21HR</button>
+          <button class="class-tab" data-class="22HR">22HR</button>
+          <button class="class-tab" data-class="23HR">23HR</button>
+          <button class="class-tab" data-class="24HR">24HR</button>
+          <button class="class-tab" data-class="25HR">25HR</button>
+          <button class="class-tab" data-class="26HR">26HR</button>
+          <button class="class-tab" data-class="27HR">27HR</button>
+          <button class="class-tab" data-class="28HR">28HR</button>
+        </div>
+
+        <!-- 時間割編集 -->
+        <div class="timetable-admin">
+          <!-- admin.js が自動生成 -->
+        </div>
+      </section>
+
+      <!-- 定期テスト -->
+      <section class="card">
+        <div class="card-title">
+          <span class="icon">📝</span>
+          <h2>定期テスト</h2>
+        </div>
+
+        <div class="form-inline">
+          <input type="text" id="test-title" placeholder="テスト名">
+          <input type="date" id="test-date">
+          <button class="btn primary" id="test-add">
+            追加
+          </button>
+        </div>
+
+        <div class="test-list">
+          <!-- admin.js が描画 -->
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- JS -->
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+
+  <script>
+    AdminAPI.checkAdminPin();
+    AdminAPI.setupStartTimesSave();
+    AdminAPI.setupTestAdd();
+  </script>
+
+</body>
+</html>

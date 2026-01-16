@@ -1,0 +1,13 @@
+.hint {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.saved-message {
+  margin-top: 10px;
+  color: var(--primary);
+}
+
+.saved-message.hidden {
+  display: none;
+}

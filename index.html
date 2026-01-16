@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>School Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 共通CSS -->
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+
+  <!-- 画面専用CSS -->
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1 class="app-title">School Dashboard</h1>
+  <nav class="app-nav">
+    <a href="settings.html">⚙ 設定</a>
+    <a href="admin.html">🛠 管理</a>
+  </nav>
+</header>
+
+<main class="dashboard-grid">
+
+  <!-- 現在時刻 -->
+  <section class="card clock-card">
+    <div class="card-header">
+      <div class="icon purple">⏰</div>
+      <h2>現在時刻</h2>
+    </div>
+    <div id="currentTime" class="clock-time">--:--:--</div>
+    <div id="currentDate" class="clock-date">----</div>
+  </section>
+
+  <!-- 次の授業 -->
+  <section class="card">
+    <div class="card-header">
+      <div class="icon blue">📘</div>
+      <h2>次の授業</h2>
+    </div>
+    <div id="nextSubject" class="next-subject">---</div>
+    <div id="nextMeta" class="next-meta">---</div>
+  </section>
+
+  <!-- 次のテスト -->
+  <section class="card">
+    <div class="card-header">
+      <div class="icon red">📝</div>
+      <h2>次のテスト</h2>
+    </div>
+    <div id="examName" class="exam-name">---</div>
+    <div id="examCountdown" class="exam-countdown">---</div>
+  </section>
+
+  <!-- 今日の時間割 -->
+  <section class="card">
+    <div class="card-header">
+      <div class="icon green">📅</div>
+      <h2>今日の時間割</h2>
+    </div>
+    <ul id="todaySchedule" class="schedule-list"></ul>
+  </section>
+
+  <!-- ToDo -->
+  <section class="card">
+    <div class="card-header">
+      <div class="icon orange">✅</div>
+      <h2>ToDo</h2>
+    </div>
+
+    <div class="progress-bar">
+      <div id="todoProgress" class="progress-fill"></div>
+    </div>
+
+    <ul id="todoList" class="todo-list"></ul>
+
+    <div class="todo-input">
+      <input id="todoInput" type="text" placeholder="やることを追加">
+      <button id="addTodoBtn">追加</button>
+    </div>
+  </section>
+
+  <!-- カレンダー -->
+  <section class="card">
+    <div class="card-header">
+      <div class="icon cyan">📆</div>
+      <h2>個人カレンダー</h2>
+    </div>
+
+    <div class="calendar-header">
+      <button id="prevMonth">‹</button>
+      <span id="calendarTitle">----</span>
+      <button id="nextMonth">›</button>
+    </div>
+
+    <div id="calendarGrid" class="calendar-grid"></div>
+  </section>
+
+</main>
+
+<!-- JS -->
+<script src="js/storage.js"></script>
+<script src="js/time.js"></script>
+<script src="js/timetable.js"></script>
+<script src="js/todo.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

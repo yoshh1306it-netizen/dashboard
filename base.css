@@ -1,0 +1,25 @@
+:root {
+  --bg-main: #f5f7fb;
+  --card-bg: #ffffff;
+
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+
+  --text-main: #1f2937;
+  --text-sub: #6b7280;
+  --border: #e5e7eb;
+
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Inter", "Noto Sans JP", system-ui, sans-serif;
+}

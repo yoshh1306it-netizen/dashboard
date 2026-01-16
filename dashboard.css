@@ -1,0 +1,28 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.big-time {
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.next-class {
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.todo-progress {
+  height: 8px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.todo-progress span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
